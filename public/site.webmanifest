@@ -1,0 +1,17 @@
+{
+  "name": "TU NOMBRE/MARCA - Diseño gráfico para bandas",
+  "short_name": "TU NOMBRE",
+  "description": "Diseñador gráfico especializado en identidad visual para bandas: flyers, Spotify Canvas, logos, merch, presskits y landings web.",
+  "start_url": "/portfolio-bandas/",
+  "display": "standalone",
+  "background_color": "#fafafa",
+  "theme_color": "#ed8919",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

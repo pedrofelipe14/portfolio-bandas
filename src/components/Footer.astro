@@ -1,0 +1,76 @@
+---
+// Footer.astro
+const currentYear = new Date().getFullYear();
+const socialLinks = [
+  { href: 'https://instagram.com/tuusuario', label: 'Instagram', ariaLabel: 'Mi Instagram' },
+  { href: 'https://behance.net/tuusuario', label: 'Behance', ariaLabel: 'Mi Behance' },
+  { href: 'https://linkedin.com/in/tuusuario', label: 'LinkedIn', ariaLabel: 'Mi LinkedIn' },
+  { href: 'mailto:hola@tudominio.com', label: 'Email', ariaLabel: 'Enviar email' },
+];
+---
+<footer class="bg-light-surface dark:bg-dark-bg border-t border-light-border dark:border-dark-border pt-16 lg:pt-24 pb-12">
+  <div class="container">
+    <div class="grid gap-10 lg:grid-cols-4">
+      <!-- Brand / About -->
+      <div class="lg:col-span-2">
+        <a href="/portfolio-bandas/" class="font-display font-bold text-2xl lg:text-3xl text-dark-bg dark:text-light-surface hover:opacity-80 transition-opacity duration-fast inline-block mb-6">
+          TU NOMBRE/MARCA
+        </a>
+        <p class="font-body text-body text-dark-muted dark:text-dark-muted max-w-md leading-relaxed">
+          Diseñador gráfico especializado en identidad visual para bandas y artistas musicales.
+          Flyers, Spotify Canvas, logos, merch, presskits y landings web.
+        </p>
+      </div>
+
+      <!-- Navegación rápida -->
+      <nav class="lg:col-span-1" aria-label="Navegación rápida">
+        <h3 class="font-display font-semibold text-body-sm lg:text-body text-dark-bg dark:text-light-surface mb-4 tracking-wide uppercase">
+          Navegación
+        </h3>
+        <ul class="space-y-3" role="list">
+          <li><a href="/portfolio-bandas/trabajos" class="font-body text-body-sm text-dark-muted dark:text-dark-muted hover:text-brand-500 dark:hover:text-brand-400 transition-colors duration-fast">Trabajos</a></li>
+          <li><a href="/portfolio-bandas/servicios" class="font-body text-body-sm text-dark-muted dark:text-dark-muted hover:text-brand-500 dark:hover:text-brand-400 transition-colors duration-fast">Servicios</a></li>
+          <li><a href="/portfolio-bandas/sobre-mi" class="font-body text-body-sm text-dark-muted dark:text-dark-muted hover:text-brand-500 dark:hover:text-brand-400 transition-colors duration-fast">Sobre mí</a></li>
+          <li><a href="/portfolio-bandas/contacto" class="font-body text-body-sm text-dark-muted dark:text-dark-muted hover:text-brand-500 dark:hover:text-brand-400 transition-colors duration-fast">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <!-- Contacto / Social -->
+      <div class="lg:col-span-1" aria-label="Contacto y redes">
+        <h3 class="font-display font-semibold text-body-sm lg:text-body text-dark-bg dark:text-light-surface mb-4 tracking-wide uppercase">
+          Conectar
+        </h3>
+        <ul class="space-y-3" role="list">
+          {socialLinks.map((social) => (
+            <li>
+              <a
+                href={social.href}
+                class="flex items-center gap-3 font-body text-body-sm text-dark-muted dark:text-dark-muted hover:text-brand-500 dark:hover:text-brand-400 transition-colors duration-fast group"
+                aria-label={social.ariaLabel}
+                target={social.href.startsWith('http') ? '_blank' : undefined}
+                rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+              >
+                <span class="font-body text-body-sm group-hover:translate-x-1 transition-transform duration-fast">{social.label}</span>
+                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <!-- Divider -->
+    <div class="mt-12 lg:mt-16 pt-8 border-t border-light-border dark:border-dark-border">
+      <div class="flex flex-col lg:flex-row items-center justify-between gap-4">
+        <p class="font-body text-body-sm text-dark-muted dark:text-dark-muted">
+          © {currentYear} TU NOMBRE/MARCA. Todos los derechos reservados.
+        </p>
+        <p class="font-body text-body-sm text-dark-muted dark:text-dark-muted">
+          Hecho con Astro + Tailwind · Deploy en GitHub Pages
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>

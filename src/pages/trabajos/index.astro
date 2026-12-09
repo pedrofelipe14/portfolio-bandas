@@ -1,0 +1,119 @@
+---
+// trabajos/index.astro - Listado de todos los trabajos con filtro por tags
+import Layout from '../../layouts/Layout.astro';
+import WorkCard from '../../components/WorkCard.astro';
+import { getCollection } from 'astro:content';
+
+const allWorks = await getCollection('trabajos');
+const works = allWorks.sort((a, b) => (b.data.featured ? 1 : 0) - (a.data.featured ? 1 : 0) || a.data.order - b.data.order);
+
+// Extraer tags únicos
+const allTags = [...new Set(works.flatMap((w) => w.data.tags))].sort();
+---
+<Layout title="Todos los trabajos · TU NOMBRE/MARCA" description="Portfolio completo de diseño gráfico para bandas: flyers, Spotify Canvas, logos, merch, presskits y landings web.">
+  <section class="pt-24 lg:pt-32 pb-12 lg:pb-16" aria-labelledby="page-title">
+    <div class="container">
+      <header class="max-w-3xl mx-auto text-center mb-12 lg:mb-16 animate-slide-up">
+        <h1 id="page-title" class="font-display font-bold text-display-lg lg:text-display-xl text-dark-bg dark:text-light-surface mb-4">
+          Trabajos
+        </h1>
+        <p class="font-body text-body-lg text-dark-muted dark:text-dark-muted">
+          {works.length} proyectos para bandas y artistas. Filtra por tipo o etiqueta.
+        </p>
+      </header>
+
+      <!-- Filtros -->
+      <div class="flex flex-wrap items-center justify-center gap-3 mb-10 lg:mb-12 animate-slide-up delay-1" role="group" aria-label="Filtrar trabajos por etiqueta">
+        <button
+          type="button"
+          class="px-4 py-2 rounded-full bg-brand-500 text-light-surface font-body text-body-sm font-medium transition-all duration-fast"
+          data-filter="all"
+          aria-pressed="true"
+        >
+          Todos
+        </button>
+        {allTags.map((tag) => (
+          <button
+            type="button"
+            class="px-4 py-2 rounded-full border border-light-border dark:border-dark-border text-dark-muted dark:text-dark-muted font-body text-body-sm font-medium hover:bg-light-border dark:hover:bg-dark-border hover:border-brand-500 dark:hover:border-brand-500 hover:text-brand-600 dark:hover:text-brand-400 transition-all duration-fast"
+            data-filter={tag}
+            aria-pressed="false"
+          >
+            {tag}
+          </button>
+        ))}
+      </div>
+
+      <!-- Grid -->
+      <div class="grid gap-6 lg:gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3" role="list" data-works-grid>
+        {works.map((work, index) => (
+          <WorkCard
+            title={work.data.title}
+            tipo={work.data.tipo}
+            banda={work.data.banda}
+            cover={work.data.cover}
+            descripcionCorta={work.data.descripcionCorta}
+            tags={work.data.tags}
+            href={`/portfolio-bandas/trabajos/${work.slug}`}
+            featured={work.data.featured}
+            data-tags={work.data.tags.join(',')}
+            style={`--delay: ${Math.min(index + 1, 12)}`}
+            class="work-card"
+          />
+        ))}
+      </div>
+
+      {works.length === 0 && (
+        <div class="text-center py-16 animate-fade-in">
+          <svg class="w-16 h-16 mx-auto text-dark-muted dark:text-dark-muted mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <h3 class="font-display font-semibold text-display-sm text-dark-bg dark:text-light-surface mb-2">No hay trabajos aún</h3>
+          <p class="font-body text-body text-dark-muted dark:text-dark-muted">Agrega archivos `.mdx` en <code>src/content/trabajos/</code> para crear tu portfolio.</p>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <script>
+    // Filtro simple por tags en cliente
+    const filterButtons = document.querySelectorAll('[data-filter]');
+    const cards = document.querySelectorAll('.work-card');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+
+        // Update buttons
+        filterButtons.forEach((b) => {
+          const isActive = b === btn;
+          b.setAttribute('aria-pressed', String(isActive));
+          if (isActive) {
+            b.classList.add('bg-brand-500', 'text-light-surface');
+            b.classList.remove('border', 'border-light-border', 'dark:border-dark-border', 'text-dark-muted', 'dark:text-dark-muted', 'hover:bg-light-border', 'dark:hover:bg-dark-border', 'hover:border-brand-500', 'dark:hover:border-brand-500', 'hover:text-brand-600', 'dark:hover:text-brand-400');
+          } else {
+            b.classList.remove('bg-brand-500', 'text-light-surface');
+            b.classList.add('border', 'border-light-border', 'dark:border-dark-border', 'text-dark-muted', 'dark:text-dark-muted');
+          }
+        });
+
+        // Filter cards
+        cards.forEach((card) => {
+          const tags = card.dataset.tags || '';
+          const show = filter === 'all' || tags.split(',').includes(filter);
+          card.style.display = show ? 'block' : 'none';
+        });
+      });
+    });
+  </script>
+
+  <style>
+    .work-card {
+      animation: slide-up var(--duration-slow) var(--ease-out-expo) forwards;
+      opacity: 0;
+    }
+    .work-card[style*="display: none"] {
+      display: none !important;
+    }
+  </style>
+</Layout>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900">
+  <defs>
+    <linearGradient id="neon" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#0f0f23;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#1a0033;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#330066;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#neon)"/>
+  <text x="600" y="430" font-family="system-ui, sans-serif" font-weight="bold" font-size="48" fill="#00ffcc" text-anchor="middle" dominant-baseline="middle">Canvas Neón Gris</text>
+  <text x="600" y="490" font-family="system-ui, sans-serif" font-size="24" fill="#00ffcc" text-anchor="middle" dominant-baseline="middle" opacity="0.7">Cover placeholder — reemplaza con imagen real</text>
+</svg>

@@ -1,0 +1,68 @@
+---
+title: "Spotify Canvas - 'Noches de Ciudad' (Single)"
+tipo: "Spotify Canvas"
+banda: "Neón Gris"
+fecha: "2024-07-22"
+tags: ["motion", "spotify-canvas", "loop", "after-effects"]
+cover: "/work/canvas-neongris-cover.jpg"
+gallery: [
+  "/work/canvas-neongris-1.jpg",
+  "/work/canvas-neongris-2.jpg"
+]
+spotifyCanvas: "https://open.spotify.com/track/ejemplo2"
+instagramPost: "https://instagram.com/p/ejemplo2"
+featured: true
+order: 2
+cliente: "Neón Gris (Sello: Discos del Futuro)"
+descripcionCorta: "Canvas 8s loop para single principal del EP 'Luces de Emergencia'. Estética vaporwave/retro-futurista."
+---
+
+## Contexto
+
+Neón Gris (synthwave/darkwave, Barcelona) lanza *"Noches de Ciudad"* como single adelanto de su EP. Necesitan Canvas para Spotify que refuerce la estética "noche urbana, neones, lluvia, conducción solitaria".
+
+## Restricciones técnicas Spotify Canvas
+
+- Duración: **exactamente 8 segundos** (loop perfecto).
+- Formato: **MP4, 9:16 (vertical), ≤ 8MB**.
+- Codec: H.264, 30fps, audio mudo.
+- Safe zone: centros 90% (evitar bordes por UI de Spotify).
+
+## Proceso
+
+### 1. Concepto
+Loop de "conducción nocturna en primera persona": parabrisas con gotas de lluvia, neones reflejados, ciudad pasando. Simboliza la letra: "vuelvo a casa solo, la ciudad me acompaña".
+
+### 2. Producción
+- **After Effects** + **Cinema 4D Lite** (para luces volumetricas).
+- Capas: fondo ciudad (parallax lento), gotas (partículas), neones (glow animado), viñeta.
+- Loop perfecto: primer y último frame idénticos (expresión `loopOut("cycle")`).
+- Render: Media Encoder → H.264, High Profile, Level 4.1, CBR 2.5 Mbps → 6.2 MB final.
+
+### 3. Variantes
+- **Canvas principal** (single).
+- **Canvas alternativo** (versión solo neones, sin lluvia, para A/B test en Spotify for Artists).
+
+## Entregables
+
+- `noches-ciudad-canvas-main.mp4` (6.2 MB, 8s loop perfecto).
+- `noches-ciudad-canvas-alt.mp4` (5.8 MB).
+- Thumbnail 300x300 para Spotify for Artists.
+- README con instrucciones de subida.
+
+## Resultados (primer mes)
+
+| Métrica | Valor |
+|---------|-------|
+| Streams con Canvas activo | +18% vs single anterior |
+| Save rate | +22% |
+| Playlist adds | +31% |
+| Completion rate | 94% (vs 87% media) |
+
+El Canvas apareció en *editorial playlists* (New Music Friday España, Sintetizador) — el algoritmo premia completion rate alto.
+
+## Créditos
+
+- Motion design: TU NOMBRE
+- Música: Neón Gris
+- Footage ciudad: rodaje propio + stock (licencia Artlist)

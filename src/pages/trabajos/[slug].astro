@@ -1,0 +1,145 @@
+---
+// trabajos/[slug].astro - Detalle de un trabajo (caso de estudio)
+import Layout from '../../layouts/Layout.astro';
+import Carousel from '../../components/Carousel.astro';
+import { getCollection, getEntryBySlug } from 'astro:content';
+
+export async function getStaticPaths() {
+  const works = await getCollection('trabajos');
+  return works.map((work) => ({
+    params: { slug: work.id },
+    props: { work },
+  }));
+}
+
+const { work } = Astro.props;
+const { title, tipo, banda, fecha, tags, cover, gallery, spotifyCanvas, instagramPost, behanceUrl, descripcionCorta } = work.data;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
+const ogImageURL = new URL(cover, Astro.site).toString();
+---
+
+<Layout
+  title={`${title} · ${tipo} para ${banda} · TU NOMBRE/MARCA`}
+  description={descripcionCorta || `Proyecto de ${tipo} para ${banda}. Diseño gráfico para bandas.`}
+  ogImage={cover}
+>
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={descripcionCorta || `Proyecto ${tipo} para ${banda}`} />
+  <meta property="og:image" content={ogImageURL} />
+  <meta property="og:url" content={canonicalURL} />
+  <meta property="article:published_time" content={fecha.toISOString()} />
+  {tags.map((tag) => <meta property="article:tag" content={tag} />)}
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={descripcionCorta || `Proyecto ${tipo} para ${banda}`} />
+  <meta name="twitter:image" content={ogImageURL} />
+
+  <article class="pt-24 lg:pt-32 pb-16 lg:pb-24">
+    <!-- Hero del proyecto -->
+    <section class="relative" aria-labelledby="project-title">
+      <div class="aspect-[16/9] lg:aspect-[21/9] overflow-hidden rounded-2xl lg:rounded-3xl bg-light-border dark:bg-dark-border">
+        <img src={cover} alt="" class="w-full h-full object-cover" loading="eager" />
+      </div>
+
+      <div class="container mt-8 lg:mt-12">
+        <div class="max-w-4xl mx-auto">
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-6 animate-slide-up">
+            <span class="px-4 py-1.5 rounded-full bg-brand-500/10 text-brand-600 dark:text-brand-400 font-body text-body-sm font-medium">
+              {tipo}
+            </span>
+            <time class="font-body text-body-sm text-dark-muted dark:text-dark-muted" dateTime={fecha.toISOString()}>
+              {fecha.toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' })}
+            </time>
+          </div>
+
+          <h1 id="project-title" class="font-display font-bold text-display-lg lg:text-display-xl text-dark-bg dark:text-light-surface mb-4 animate-slide-up delay-1">
+            {title}
+          </h1>
+
+          <p class="font-display font-medium text-display-sm lg:text-display-md text-brand-600 dark:text-brand-400 mb-6 animate-slide-up delay-2">
+            {banda}
+          </p>
+
+          {descripcionCorta && (
+            <p class="font-body text-body-lg text-dark-muted dark:text-dark-muted max-w-2xl animate-slide-up delay-3">
+              {descripcionCorta}
+            </p>
+          )}
+
+          <!-- Tags -->
+          <div class="flex flex-wrap gap-2 mt-8 animate-slide-up delay-4" role="list" aria-label="Etiquetas del proyecto">
+            {tags.map((tag) => (
+              <span class="px-3 py-1 rounded-full bg-light-border dark:bg-dark-border text-dark-muted dark:text-dark-muted font-body text-body-sm font-medium" role="listitem">
+                {tag}
+              </span>
+            ))}
+          </div>
+
+          <!-- Enlaces externos -->
+          {(spotifyCanvas || instagramPost || behanceUrl) && (
+            <div class="flex flex-wrap gap-4 mt-8 animate-slide-up delay-5" role="list" aria-label="Enlaces del proyecto">
+              {spotifyCanvas && (
+                <a href={spotifyCanvas} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-500 text-light-surface font-body text-body-sm font-medium hover:bg-brand-600 transition-colors duration-fast" role="listitem" aria-label="Ver en Spotify">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.521 17.34c-.635.485-1.424.748-2.224.748-1.073 0-1.834-.617-2.09-1.418-.077-.243-.297-.617-.373-.968-.057-.26-.077-.503-.077-.73s.02-.47.077-.73c.086-.361.328-.734.427-.968.266-.767 1.062-1.418 2.177-1.418.973 0 1.77.485 2.194 1.195l-.79 1.283c-.31-.536-.817-.874-1.403-.874-.788 0-1.304.513-1.37 1.104-.025.213-.077.485-.077.742s.052.529.077.742c.076.58.602 1.083 1.37 1.083.697 0 1.214-.351 1.534-.885l.79 1.292zm-5.521-7.076c.885 0 1.581-.67 1.581-1.507s-.696-1.507-1.581-1.507-1.591.67-1.591 1.507.706 1.507 1.591 1.507z"/></svg>
+                  Spotify Canvas
+                </a>
+              )}
+              {instagramPost && (
+                <a href={instagramPost} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-light-border dark:border-dark-border text-dark-bg dark:text-light-surface font-body text-body-sm font-medium hover:bg-light-border dark:hover:bg-dark-border transition-colors duration-fast" role="listitem" aria-label="Ver en Instagram">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-.126-1.281-.072-1.689-.072-4.947 0-3.259.014-3.667.072-4.947.196-4.354 2.617-6.78 6.979-6.98 1.281-.058 1.689-.072 4.948-.072z"/></svg>
+                  Ver en Instagram
+                </a>
+              )}
+              {behanceUrl && (
+                <a href={behanceUrl} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-light-border dark:border-dark-border text-dark-bg dark:text-light-surface font-body text-body-sm font-medium hover:bg-light-border dark:hover:bg-dark-border transition-colors duration-fast" role="listitem" aria-label="Ver en Behance">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.87 19.877c0 2.438-2.01 4.46-4.506 4.46-2.475 0-4.462-2.022-4.462-4.46 0-2.438 1.987-4.46 4.462-4.46 2.496 0 4.506 2.022 4.506 4.46zm-1.248-8.29c0 1.19-.82 2.205-1.93 2.205-1.13 0-1.96-.94-1.96-2.253 0-1.286.788-2.237 1.87-2.237 1.06 0 1.96.88 1.96 2.237v.043zm-4.845 8.29c0 2.438-2.01 4.46-4.506 4.46-2.497 0-4.462-2.022-4.462-4.46 0-2.438 1.965-4.46 4.462-4.46 2.496 0 4.506 2.022 4.506 4.46zm-1.248-8.29c0 1.19-.82 2.205-1.93 2.205-1.13 0-1.96-.94-1.96-2.253 0-1.286.788-2.237 1.87-2.237 1.06 0 1.96.88 1.96 2.237v.043zm9.43-2.378c0 4.27-4.418 7.16-9.9 7.16-5.482 0-9.9-2.89-9.9-7.16 0-4.27 4.418-7.16 9.9-7.16 5.482 0 9.9 2.89 9.9 7.16z"/></svg>
+                  Ver en Behance
+                </a>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+
+    <!-- Galería -->
+    {gallery.length > 0 && (
+      <section class="py-12 lg:py-16" aria-labelledby="gallery-title">
+        <div class="container">
+          <h2 id="gallery-title" class="sr-only">Galería del proyecto</h2>
+          <Carousel images={gallery} alt={`Galería de ${title} para ${banda}`} />
+        </div>
+      </section>
+    )}
+
+    <!-- Contenido MDX (proceso, detalles, etc.) -->
+    <section class="py-12 lg:py-16" aria-labelledby="content-title">
+      <div class="container">
+        <div class="max-w-3xl mx-auto">
+          <h2 id="content-title" class="font-display font-bold text-display-md text-dark-bg dark:text-light-surface mb-8 animate-slide-up">
+            Proceso y detalles
+          </h2>
+          <div class="prose prose-lg dark:prose-invert max-w-none animate-slide-up delay-1" set:html={work.rendered?.html || ''} />
+        </div>
+      </div>
+    </section>
+
+    <!-- Navegación entre proyectos -->
+    <section class="py-12 lg:py-16 border-t border-light-border dark:border-dark-border" aria-label="Navegación entre proyectos">
+      <div class="container">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+          <a href="/portfolio-bandas/trabajos" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-light-border dark:border-dark-border text-dark-bg dark:text-light-surface font-body text-body font-medium hover:bg-light-border dark:hover:bg-dark-border transition-all duration-normal w-full md:w-auto justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+            Volver a trabajos
+          </a>
+          <a href="/portfolio-bandas/contacto" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-500 text-light-surface font-body text-body font-medium hover:bg-brand-600 transition-all duration-normal w-full md:w-auto justify-center">
+            Contratar para tu banda
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </article>
+</Layout>

@@ -1,0 +1,148 @@
+---
+// Nav.astro - Navegación responsiva con menú móvil
+const navLinks = [
+  { href: '/portfolio-bandas/', label: 'Inicio' },
+  { href: '/portfolio-bandas/trabajos', label: 'Trabajos' },
+  { href: '/portfolio-bandas/servicios', label: 'Servicios' },
+  { href: '/portfolio-bandas/sobre-mi', label: 'Sobre mí' },
+  { href: '/portfolio-bandas/contacto', label: 'Contacto' },
+];
+---
+<nav class="fixed top-0 left-0 right-0 z-50 bg-light-surface/80 dark:bg-dark-surface/80 backdrop-blur-md border-b border-light-border dark:border-dark-border transition-colors duration-normal">
+  <div class="container flex items-center justify-between h-16 lg:h-20">
+    <!-- Logo -->
+    <a href="/portfolio-bandas/" class="font-display font-bold text-xl lg:text-2xl text-dark-bg dark:text-light-surface hover:opacity-80 transition-opacity duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-dark-bg rounded-md px-2 py-1 -ml-2">
+      TU NOMBRE/MARCA
+    </a>
+
+    <!-- Desktop Nav -->
+    <ul class="hidden lg:flex items-center gap-8 lg:gap-10" role="menubar">
+      {navLinks.map((link) => (
+        <li role="none">
+          <a
+            href={link.href}
+            class="relative font-body text-body-sm font-medium text-dark-muted dark:text-dark-muted hover:text-brand-500 dark:hover:text-brand-400 transition-colors duration-fast after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:right-0 after:h-[2px] after:bg-brand-500 after:scale-x-0 after:origin-bottom-right hover:after:scale-x-100 hover:after:origin-bottom-left after:transition-transform after:duration-normal"
+            role="menuitem"
+          >
+            {link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <!-- Mobile Menu Button -->
+    <button
+      id="menu-toggle"
+      class="lg:hidden flex items-center justify-center w-10 h-10 rounded-lg hover:bg-light-border dark:hover:bg-dark-border transition-colors duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+      aria-label="Abrir menú"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <svg class="w-6 h-6 text-dark-bg dark:text-light-surface" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+      <svg class="hidden w-6 h-6 text-dark-bg dark:text-light-surface" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile Menu Panel -->
+  <div
+    id="mobile-menu"
+    class="lg:hidden fixed inset-0 top-16 left-0 right-0 bg-light-surface dark:bg-dark-surface border-b border-light-border dark:border-dark-border transform translate-y-[-100%] opacity-0 pointer-events-none transition-all duration-normal ease-out-expo z-40"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Menú de navegación"
+  >
+    <ul class="container py-6 space-y-4" role="menu">
+      {navLinks.map((link) => (
+        <li role="none">
+          <a
+            href={link.href}
+            class="block font-display text-display-sm font-medium text-dark-bg dark:text-light-surface py-3 hover:text-brand-500 dark:hover:text-brand-400 transition-colors duration-fast"
+            role="menuitem"
+          >
+            {link.label}
+          </a>
+        </li>
+      ))}
+      <li role="none">
+        <a
+          href="/portfolio-bandas/contacto"
+          class="block w-full text-center font-body text-body font-medium text-light-surface bg-brand-500 hover:bg-brand-600 py-4 rounded-xl transition-colors duration-fast"
+          role="menuitem"
+        >
+          Contactar
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Overlay for mobile menu -->
+  <div
+    id="menu-overlay"
+    class="lg:hidden fixed inset-0 top-16 bg-black/50 opacity-0 pointer-events-none transition-opacity duration-normal z-30"
+    aria-hidden="true"
+  ></div>
+</nav>
+
+<script>
+  // Mobile menu toggle
+  const toggle = document.getElementById('menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  const overlay = document.getElementById('menu-overlay');
+  const iconOpen = toggle.querySelector('svg:first-child');
+  const iconClose = toggle.querySelector('svg:last-child');
+
+  function openMenu() {
+    menu.classList.remove('translate-y-[-100%]', 'opacity-0', 'pointer-events-none');
+    menu.classList.add('translate-y-0', 'opacity-100');
+    overlay.classList.remove('opacity-0', 'pointer-events-none');
+    overlay.classList.add('opacity-100');
+    iconOpen.classList.add('hidden');
+    iconClose.classList.remove('hidden');
+    toggle.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeMenu() {
+    menu.classList.add('translate-y-[-100%]', 'opacity-0', 'pointer-events-none');
+    menu.classList.remove('translate-y-0', 'opacity-100');
+    overlay.classList.remove('opacity-100');
+    overlay.classList.add('opacity-0', 'pointer-events-none');
+    iconOpen.classList.remove('hidden');
+    iconClose.classList.add('hidden');
+    toggle.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+
+  toggle.addEventListener('click', () => {
+    if (toggle.getAttribute('aria-expanded') === 'true') closeMenu();
+    else openMenu();
+  });
+
+  overlay.addEventListener('click', closeMenu);
+
+  menu.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', closeMenu);
+  });
+
+  // Close on Escape
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') closeMenu();
+  });
+
+  // Scroll effect on nav
+  let lastScroll = 0;
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    const currentScroll = window.scrollY;
+    if (currentScroll > 20) {
+      nav.classList.add('shadow-md');
+    } else {
+      nav.classList.remove('shadow-md');
+    }
+    lastScroll = currentScroll;
+  });
+</script>

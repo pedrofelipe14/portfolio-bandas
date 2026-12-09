@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900">
+  <defs>
+    <linearGradient id="neon2" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#110022;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#330044;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#neon2)"/>
+  <text x="600" y="430" font-family="system-ui, sans-serif" font-weight="bold" font-size="48" fill="#ffff00" text-anchor="middle" dominant-baseline="middle">Frame 2 - Neones ciudad</text>
+  <text x="600" y="490" font-family="system-ui, sans-serif" font-size="24" fill="#ffff00" text-anchor="middle" dominant-baseline="middle" opacity="0.7">Galería 2/2</text>
+</svg>

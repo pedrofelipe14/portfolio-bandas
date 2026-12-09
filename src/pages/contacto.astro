@@ -1,0 +1,205 @@
+---
+// contacto.astro - Página de contacto con formulario Netlify Forms
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="Contacto · TU NOMBRE/MARCA" description="Escríbeme para tu proyecto: flyers, Spotify Canvas, logos, merch, presskits o landing web. Respondo en menos de 24h.">
+  <section class="pt-24 lg:pt-32 pb-12 lg:pb-16" aria-labelledby="contact-title">
+    <div class="container">
+      <div class="grid gap-10 lg:gap-16 lg:grid-cols-2 max-w-5xl mx-auto">
+        <!-- Info -->
+        <div class="animate-slide-up">
+          <h1 id="contact-title" class="font-display font-bold text-display-lg lg:text-display-xl text-dark-bg dark:text-light-surface mb-6">
+            Empecemos algo juntos
+          </h1>
+          <p class="font-body text-body-lg text-dark-muted dark:text-dark-muted mb-8">
+            Cuéntame tu proyecto y te paso presupuesto sin compromiso en menos de 24h.
+            Sin intermediarios, sin letra pequeña.
+          </p>
+
+          <div class="space-y-6 mb-10">
+            {[
+              { icon: 'mail', label: 'Email', value: 'hola@tudominio.com', href: 'mailto:hola@tudominio.com' },
+              { icon: 'instagram', label: 'Instagram', value: '@tuusuario', href: 'https://instagram.com/tuusuario' },
+              { icon: 'map-pin', label: 'Ubicación', value: 'Madrid / Remoto', href: null },
+              { icon: 'clock', label: 'Disponibilidad', value: '2-3 semanas', href: null },
+            ].map((item) => (
+              <div class="flex items-start gap-4">
+                <div class="w-10 h-10 rounded-xl bg-brand-500/10 flex items-center justify-center text-brand-500 dark:text-brand-400 shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    {item.icon === 'mail' && <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />}
+                    {item.icon === 'instagram' && <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />}
+                    {item.icon === 'map-pin' && <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />}
+                    {item.icon === 'clock' && <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />}
+                  </svg>
+                </div>
+                <div>
+                  <p class="font-body text-body-sm text-dark-muted dark:text-dark-muted">{item.label}</p>
+                  {item.href ? (
+                    <a href={item.href} class="font-body text-body font-medium text-dark-bg dark:text-light-surface hover:text-brand-500 dark:hover:text-brand-400 transition-colors duration-fast">{item.value}</a>
+                  ) : (
+                    <p class="font-body text-body font-medium text-dark-bg dark:text-light-surface">{item.value}</p>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <!-- Qué necesito saber -->
+          <div class="p-6 rounded-2xl bg-light-border/50 dark:bg-dark-border/50 border border-light-border dark:border-dark-border">
+            <h3 class="font-display font-semibold text-display-sm text-dark-bg dark:text-light-surface mb-4">
+              Para darte presupuesto exacto, cuéntame:
+            </h3>
+            <ul class="space-y-2 font-body text-body-sm text-dark-muted dark:text-dark-muted" role="list">
+              <li class="flex items-start gap-2" role="listitem"><svg class="w-5 h-5 shrink-0 text-brand-500 dark:text-brand-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>Qué servicio(s) necesitás (flyer, canvas, logo, merch, presskit, web...)</li>
+              <li class="flex items-start gap-2" role="listitem"><svg class="w-5 h-5 shrink-0 text-brand-500 dark:text-brand-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>Fecha límite / cuándo lo necesitás listo</li>
+              <li class="flex items-start gap-2" role="listitem"><svg class="w-5 h-5 shrink-0 text-brand-500 dark:text-brand-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>Referencias visuales (links a Pinterest, Instagram, bandas que os gusten)</li>
+              <li class="flex items-start gap-2" role="listitem"><svg class="w-5 h-5 shrink-0 text-brand-500 dark:text-brand-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>Si tenéis logo/fuentes/colores definidos o partimos de cero</li>
+              <li class="flex items-start gap-2" role="listitem"><svg class="w-5 h-5 shrink-0 text-brand-500 dark:text-brand-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>Presupuesto orientativo (para ajustar alcance)</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Formulario -->
+        <div class="animate-slide-up delay-1">
+          <form
+            name="contacto"
+            method="POST"
+            data-netlify="true"
+            class="p-6 lg:p-8 rounded-2xl bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border"
+            netlify-honeypot="bot-field"
+          >
+            <input type="hidden" name="form-name" value="contacto" />
+            <input type="hidden" name="bot-field" />
+
+            <div class="space-y-5">
+              <div>
+                <label for="nombre" class="block font-body text-body-sm font-medium text-dark-bg dark:text-light-surface mb-2">Nombre / Banda *</label>
+                <input
+                  type="text"
+                  id="nombre"
+                  name="nombre"
+                  required
+                  class="w-full px-4 py-3 rounded-xl bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border text-dark-bg dark:text-light-surface placeholder-dark-muted dark:placeholder-dark-muted font-body text-body focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-all duration-fast"
+                  placeholder="Juan Pérez / Nombre de la banda"
+                />
+              </div>
+
+              <div>
+                <label for="email" class="block font-body text-body-sm font-medium text-dark-bg dark:text-light-surface mb-2">Email *</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  required
+                  class="w-full px-4 py-3 rounded-xl bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border text-dark-bg dark:text-light-surface placeholder-dark-muted dark:placeholder-dark-muted font-body text-body focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-all duration-fast"
+                  placeholder="tu@email.com"
+                />
+              </div>
+
+              <div>
+                <label for="servicio" class="block font-body text-body-sm font-medium text-dark-bg dark:text-light-surface mb-2">Servicio(s) de interés *</label>
+                <select
+                  id="servicio"
+                  name="servicio"
+                  required
+                  class="w-full px-4 py-3 rounded-xl bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border text-dark-bg dark:text-light-surface font-body text-body focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-all duration-fast appearance-none bg-no-repeat bg-right pr-10"
+                  style={`background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236b6b6b'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");`}
+                >
+                  <option value="" disabled selected>Selecciona una opción</option>
+                  <option value="flyer">Flyer / Cartel</option>
+                  <option value="canvas">Spotify Canvas</option>
+                  <option value="logo">Logo / Identidad Visual</option>
+                  <option value="merch">Merch / Remeras</option>
+                  <option value="presskit">Presskit (EPK)</option>
+                  <option value="landing">Landing Web</option>
+                  <option value="pack">Pack combinado / Varios servicios</option>
+                  <option value="otro">Otro / Consultar</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="deadline" class="block font-body text-body-sm font-medium text-dark-bg dark:text-light-surface mb-2">Fecha límite aproximada</label>
+                <input
+                  type="date"
+                  id="deadline"
+                  name="deadline"
+                  class="w-full px-4 py-3 rounded-xl bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border text-dark-bg dark:text-light-surface font-body text-body focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-all duration-fast"
+                />
+              </div>
+
+              <div>
+                <label for="mensaje" class="block font-body text-body-sm font-medium text-dark-bg dark:text-light-surface mb-2">Cuéntame tu proyecto *</label>
+                <textarea
+                  id="mensaje"
+                  name="mensaje"
+                  rows="5"
+                  required
+                  class="w-full px-4 py-3 rounded-xl bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border text-dark-bg dark:text-light-surface placeholder-dark-muted dark:placeholder-dark-muted font-body text-body resize-y focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-all duration-fast"
+                  placeholder="Género, referencias, objetivo, links a vuestra música, lo que quieras contarme..."
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full px-6 py-4 rounded-xl bg-brand-500 text-light-surface font-body text-body font-medium hover:bg-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 dark:focus:ring-offset-dark-bg transition-all duration-normal shadow-lg shadow-brand-500/25 disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                Enviar mensaje
+              </button>
+
+              <p class="font-body text-body-sm text-center text-dark-muted dark:text-dark-muted">
+                Respondo en <strong class="text-dark-bg dark:text-light-surface">menos de 24h</strong> (días laborables).
+                Si no ves mi respuesta, revisa spam.
+              </p>
+            </div>
+          </form>
+
+          <!-- Toast de éxito (Netlify Forms lo maneja, pero podemos mejorar UX) -->
+          <div id="form-toast" class="hidden fixed bottom-6 right-6 z-50 px-6 py-4 rounded-xl bg-brand-500 text-light-surface font-body text-body font-medium shadow-xl animate-slide-up" role="alert" aria-live="polite">
+            ¡Mensaje enviado! Te respondo pronto.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Mejora UX del formulario Netlify
+    const form = document.querySelector('form[name="contacto"]');
+    const toast = document.getElementById('form-toast');
+
+    if (form) {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const originalText = submitBtn.textContent;
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Enviando...';
+
+        try {
+          const formData = new FormData(form);
+          const response = await fetch('/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams(formData).toString(),
+          });
+
+          if (response.ok) {
+            form.reset();
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 5000);
+          } else {
+            throw new Error('Error al enviar');
+          }
+        } catch {
+          toast.textContent = 'Error al enviar. Probá mail directo: hola@tudominio.com';
+          toast.style.background = '#dc2626';
+          toast.classList.remove('hidden');
+          setTimeout(() => toast.classList.add('hidden'), 5000);
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalText;
+        }
+      });
+    }
+  </script>
+</Layout>

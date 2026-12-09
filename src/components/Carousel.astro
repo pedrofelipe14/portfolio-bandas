@@ -1,0 +1,194 @@
+---
+// Carousel.astro - Carrusel de imágenes para casos de estudio (Island)
+interface Props {
+  images: string[];
+  alt?: string;
+}
+const { images, alt = 'Galería del proyecto' } = Astro.props;
+---
+<div class="relative" data-carousel>
+  <!-- Viewport -->
+  <div class="relative aspect-[4/3] overflow-hidden rounded-2xl bg-light-border dark:bg-dark-border" role="region" aria-label={alt} aria-roledescription="carrusel">
+    <div class="absolute inset-0 flex transition-transform duration-500 ease-out-expo" data-carousel-track>
+      {images.map((img, i) => (
+        <div class="flex-shrink-0 w-full" data-carousel-slide={i}>
+          <img
+            src={img}
+            alt={i === 0 ? alt : ''}
+            loading={i === 0 ? 'eager' : 'lazy'}
+            class="w-full h-full object-cover"
+          />
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <button
+    type="button"
+    class="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-light-surface/90 dark:bg-dark-surface/90 backdrop-blur-sm border border-light-border dark:border-dark-border flex items-center justify-center text-dark-bg dark:text-light-surface hover:bg-light-surface dark:hover:bg-dark-surface hover:border-brand-500 dark:hover:border-brand-500 transition-all duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-dark-bg opacity-0 group-hover:opacity-100"
+    data-carousel-prev
+    aria-label="Imagen anterior"
+    disabled
+  >
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+    </svg>
+  </button>
+  <button
+    type="button"
+    class="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-light-surface/90 dark:bg-dark-surface/90 backdrop-blur-sm border border-light-border dark:border-dark-border flex items-center justify-center text-dark-bg dark:text-light-surface hover:bg-light-surface dark:hover:bg-dark-surface hover:border-brand-500 dark:hover:border-brand-500 transition-all duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-dark-bg opacity-0 group-hover:opacity-100"
+    data-carousel-next
+    aria-label="Siguiente imagen"
+  >
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+    </svg>
+  </button>
+
+  <!-- Dots -->
+  <div class="flex items-center justify-center gap-2 mt-4" data-carousel-dots role="tablist" aria-label="Navegación del carrusel">
+    {images.map((_, i) => (
+      <button
+        type="button"
+        class="w-2.5 h-2.5 rounded-full bg-light-border dark:bg-dark-border transition-all duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-dark-bg"
+        data-carousel-dot={i}
+        role="tab"
+        aria-label={`Ir a imagen ${i + 1}`}
+        aria-selected={i === 0}
+        aria-controls={`carousel-slide-${i}`}
+        id={`carousel-dot-${i}`}
+      ></button>
+    ))}
+  </div>
+
+  <!-- Counter -->
+  <div class="absolute bottom-4 right-4 bg-light-surface/90 dark:bg-dark-surface/90 backdrop-blur-sm px-3 py-1.5 rounded-full border border-light-border dark:border-dark-border font-mono text-body-sm text-dark-muted dark:text-dark-muted" aria-live="polite" aria-atomic="true">
+    <span data-carousel-current>1</span> / {images.length}
+  </div>
+</div>
+
+<script>
+  // Carousel logic - runs in browser
+  class Carousel {
+    constructor(root) {
+      this.root = root;
+      this.track = root.querySelector('[data-carousel-track]');
+      this.slides = root.querySelectorAll('[data-carousel-slide]');
+      this.prevBtn = root.querySelector('[data-carousel-prev]');
+      this.nextBtn = root.querySelector('[data-carousel-next]');
+      this.dots = root.querySelectorAll('[data-carousel-dot]');
+      this.currentEl = root.querySelector('[data-carousel-current]');
+      this.index = 0;
+      this.total = this.slides.length;
+      this.isAnimating = false;
+
+      this.init();
+    }
+
+    init() {
+      this.prevBtn?.addEventListener('click', () => this.prev());
+      this.nextBtn?.addEventListener('click', () => this.next());
+      this.dots.forEach((dot, i) => dot.addEventListener('click', () => this.goTo(i)));
+
+      // Keyboard navigation
+      this.root.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') this.prev();
+        if (e.key === 'ArrowRight') this.next();
+      });
+
+      // Touch/swipe
+      let startX = 0;
+      this.track?.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+      this.track?.addEventListener('touchend', (e) => {
+        const endX = e.changedTouches[0].clientX;
+        const diff = startX - endX;
+        if (Math.abs(diff) > 50) {
+          diff > 0 ? this.next() : this.prev();
+        }
+      }, { passive: true });
+
+      this.update();
+    }
+
+    goTo(index) {
+      if (this.isAnimating || index === this.index || index < 0 || index >= this.total) return;
+      this.isAnimating = true;
+      this.index = index;
+      this.update();
+      setTimeout(() => { this.isAnimating = false; }, 500);
+    }
+
+    next() { this.goTo((this.index + 1) % this.total); }
+    prev() { this.goTo((this.index - 1 + this.total) % this.total); }
+
+    update() {
+      this.track?.style.setProperty('transform', `translateX(-${this.index * 100}%)`);
+      this.prevBtn?.toggleAttribute('disabled', this.index === 0);
+      this.nextBtn?.toggleAttribute('disabled', this.index === this.total - 1);
+      if (this.currentEl) this.currentEl.textContent = String(this.index + 1);
+      this.dots.forEach((dot, i) => {
+        dot.toggleAttribute('aria-selected', i === this.index);
+        dot.classList.toggle('bg-brand-500', i === this.index);
+        dot.classList.toggle('scale-125', i === this.index);
+        dot.classList.toggle('bg-light-border', i !== this.index);
+        dot.classList.toggle('dark:bg-dark-border', i !== this.index);
+      });
+    }
+  }
+
+  // Auto-init
+  document.querySelectorAll('[data-carousel]').forEach((el) => new Carousel(el));
+</script>
+
+<style>
+  /* Carousel styles */
+  [data-carousel] {
+    /* group equivalent - just a marker for group-hover */
+  }
+
+  [data-carousel-slide] {
+    flex-shrink: 0;
+    width: 100%;
+  }
+
+  [data-carousel-dot] {
+    width: 0.625rem; /* 10px */
+    height: 0.625rem;
+    border-radius: 9999px;
+    transition: all 250ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  [data-carousel-dot][aria-selected="true"] {
+    background-color: var(--color-brand-500);
+    transform: scale(1.25);
+  }
+
+  [data-carousel-dot]:not([aria-selected="true"]) {
+    background-color: var(--color-light-border);
+  }
+  .dark [data-carousel-dot]:not([aria-selected="true"]) {
+    background-color: var(--color-dark-border);
+  }
+
+  /* Hide nav on mobile, show on hover/focus on desktop */
+  @media (hover: hover) and (pointer: fine) {
+    [data-carousel-prev],
+    [data-carousel-next] {
+      opacity: 0;
+    }
+    [data-carousel]:hover [data-carousel-prev],
+    [data-carousel]:hover [data-carousel-next],
+    [data-carousel-prev]:focus-visible,
+    [data-carousel-next]:focus-visible {
+      opacity: 1;
+    }
+  }
+
+  @media (hover: none) and (pointer: coarse) {
+    [data-carousel-prev],
+    [data-carousel-next] {
+      opacity: 1;
+    }
+  }
+</style>

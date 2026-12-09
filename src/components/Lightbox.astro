@@ -1,0 +1,145 @@
+---
+// Lightbox.astro - Lightbox para ampliar imágenes (Island)
+---
+<div id="lightbox" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-label="Imagen ampliada">
+  <!-- Overlay -->
+  <button
+    type="button"
+    class="absolute inset-0 bg-black/90 backdrop-blur-sm transition-opacity duration-normal"
+    data-lightbox-close
+    aria-label="Cerrar"
+  ></button>
+
+  <!-- Content -->
+  <div class="absolute inset-0 flex items-center justify-center p-4">
+    <button
+      type="button"
+      class="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center text-white hover:bg-white/20 transition-all duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+      data-lightbox-prev
+      aria-label="Imagen anterior"
+    >
+      <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+      </svg>
+    </button>
+
+    <div class="relative max-w-[90vw] max-h-[90vh]" data-lightbox-container>
+      <img
+        src=""
+        alt=""
+        class="max-w-full max-h-[85vh] object-contain rounded-xl shadow-2xl"
+        data-lightbox-image
+      />
+    </div>
+
+    <button
+      type="button"
+      class="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center text-white hover:bg-white/20 transition-all duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+      data-lightbox-next
+      aria-label="Siguiente imagen"
+    >
+      <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Counter -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full border border-white/20 font-mono text-body-sm text-white/80" aria-live="polite">
+    <span data-lightbox-current>1</span> / <span data-lightbox-total>0</span>
+  </div>
+
+  <!-- Close button (top right) -->
+  <button
+    type="button"
+    class="absolute top-6 right-6 w-12 h-12 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center text-white hover:bg-white/20 transition-all duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+    data-lightbox-close
+    aria-label="Cerrar lightbox"
+  >
+    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+    </svg>
+  </button>
+</div>
+
+<script>
+  // Lightbox - delegated event handling
+  let lightboxImages = [];
+  let currentIndex = 0;
+  const lightbox = document.getElementById('lightbox');
+  const lbImage = lightbox.querySelector('[data-lightbox-image]');
+  const lbCurrent = lightbox.querySelector('[data-lightbox-current]');
+  const lbTotal = lightbox.querySelector('[data-lightbox-total]');
+  const lbPrev = lightbox.querySelector('[data-lightbox-prev]');
+  const lbNext = lightbox.querySelector('[data-lightbox-next]');
+  const lbClose = lightbox.querySelectorAll('[data-lightbox-close]');
+
+  // Open lightbox with given images and start index
+  window.openLightbox = (images, startIndex = 0) => {
+    lightboxImages = images;
+    currentIndex = startIndex;
+    lbTotal.textContent = String(images.length);
+    showImage(currentIndex);
+    lightbox.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+    lbImage.focus();
+  };
+
+  function showImage(index) {
+    if (index < 0 || index >= lightboxImages.length) return;
+    currentIndex = index;
+    lbImage.src = lightboxImages[index];
+    lbCurrent.textContent = String(index + 1);
+    lbPrev.disabled = index === 0;
+    lbNext.disabled = index === lightboxImages.length - 1;
+  }
+
+  function next() { showImage(currentIndex + 1); }
+  function prev() { showImage(currentIndex - 1); }
+  function close() {
+    lightbox.classList.add('hidden');
+    document.body.style.overflow = '';
+    lbImage.src = '';
+  }
+
+  lbPrev?.addEventListener('click', prev);
+  lbNext?.addEventListener('click', next);
+  lbClose.forEach((btn) => btn.addEventListener('click', close));
+
+  // Keyboard
+  document.addEventListener('keydown', (e) => {
+    if (lightbox.classList.contains('hidden')) return;
+    if (e.key === 'ArrowRight') next();
+    if (e.key === 'ArrowLeft') prev();
+    if (e.key === 'Escape') close();
+  });
+
+  // Click outside image to close
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox || e.target.closest('[data-lightbox-close]')) close();
+  });
+
+  // Delegate click on images with data-lightbox-trigger
+  document.addEventListener('click', (e) => {
+    const trigger = e.target.closest('[data-lightbox-trigger]');
+    if (!trigger) return;
+    e.preventDefault();
+    const gallery = trigger.dataset.lightboxGallery;
+    const index = parseInt(trigger.dataset.lightboxIndex || '0', 10);
+    const images = gallery
+      ? Array.from(document.querySelectorAll(`[data-lightbox-gallery="${gallery}"]`)).map((el) => el.dataset.lightboxSrc || el.src)
+      : [trigger.dataset.lightboxSrc || trigger.src];
+    window.openLightbox(images, index);
+  });
+</script>
+
+<style>
+  /* Lightbox animations */
+  #lightbox:not(.hidden) {
+    animation: fade-in 250ms var(--ease-out-expo) forwards;
+  }
+
+  #lightbox [data-lightbox-container] {
+    animation: scale-in 300ms var(--ease-spring) forwards;
+  }
+</style>

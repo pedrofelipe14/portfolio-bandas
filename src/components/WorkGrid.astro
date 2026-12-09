@@ -1,0 +1,82 @@
+---
+// WorkGrid.astro - Grid de trabajos con filtrado por tags
+import WorkCard from './WorkCard.astro';
+import { getCollection } from 'astro:content';
+
+interface Props {
+  titulo?: string;
+  subtitulo?: string;
+  filtroTag?: string;
+  limite?: number;
+  mostrarTodosLink?: string;
+}
+
+const {
+  titulo = 'Trabajos recientes',
+  subtitulo = 'Una selección de proyectos para bandas y artistas',
+  filtroTag,
+  limite = 8,
+  mostrarTodosLink = '/portfolio-bandas/trabajos',
+} = Astro.props;
+
+const allWorks = await getCollection('trabajos');
+let works = allWorks
+  .filter((w) => !filtroTag || w.data.tags.includes(filtroTag))
+  .sort((a, b) => (b.data.featured ? 1 : 0) - (a.data.featured ? 1 : 0) || a.data.order - b.data.order)
+  .slice(0, limite);
+---
+<section class="py-16 lg:py-24" aria-labelledby="works-title">
+  <div class="container">
+    <!-- Header -->
+    <header class="max-w-2xl mx-auto text-center mb-12 lg:mb-16 animate-slide-up">
+      <h2 id="works-title" class="font-display font-bold text-display-lg lg:text-display-xl text-dark-bg dark:text-light-surface mb-4">
+        {titulo}
+      </h2>
+      <p class="font-body text-body-lg text-dark-muted dark:text-dark-muted">
+        {subtitulo}
+      </p>
+    </header>
+
+    <!-- Grid -->
+    <div class="grid gap-6 lg:gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3" role="list">
+      {works.map((work, index) => (
+        <WorkCard
+          title={work.data.title}
+          tipo={work.data.tipo}
+          banda={work.data.banda}
+          cover={work.data.cover}
+          descripcionCorta={work.data.descripcionCorta}
+          tags={work.data.tags}
+          href={`/portfolio-bandas/trabajos/${work.slug}`}
+          featured={work.data.featured}
+          style={`--delay: ${index + 1}`}
+        />
+      ))}
+    </div>
+
+    {works.length === 0 && (
+      <div class="text-center py-16 animate-fade-in">
+        <svg class="w-16 h-16 mx-auto text-dark-muted dark:text-dark-muted mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <h3 class="font-display font-semibold text-display-sm text-dark-bg dark:text-light-surface mb-2">No hay trabajos</h3>
+        <p class="font-body text-body text-dark-muted dark:text-dark-muted">Agrega proyectos en <code>src/content/trabajos/</code> para que aparezcan aquí.</p>
+      </div>
+    )}
+
+    <!-- Ver todos -->
+    {mostrarTodosLink && works.length > 0 && (
+      <div class="text-center mt-12 lg:mt-16 animate-slide-up">
+        <a
+          href={mostrarTodosLink}
+          class="inline-flex items-center gap-2 px-8 py-4 rounded-xl border-2 border-light-border dark:border-dark-border text-dark-bg dark:text-light-surface font-body text-body font-medium hover:bg-light-border dark:hover:bg-dark-border hover:border-brand-500 dark:hover:border-brand-500 transition-all duration-normal"
+        >
+          Ver todos los trabajos
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+          </svg>
+        </a>
+      </div>
+    )}
+  </div>
+</section>

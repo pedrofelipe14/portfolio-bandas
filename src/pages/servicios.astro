@@ -1,0 +1,163 @@
+---
+// servicios.astro - Página de servicios y precios
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="Servicios y precios · TU NOMBRE/MARCA" description="Diseño gráfico para bandas: flyers, Spotify Canvas, logos, merch, presskits y landings web. Precios base y paquetes.">
+  <section class="pt-24 lg:pt-32 pb-12 lg:pb-16" aria-labelledby="services-title">
+    <div class="container">
+      <header class="max-w-3xl mx-auto text-center mb-12 lg:mb-16 animate-slide-up">
+        <h1 id="services-title" class="font-display font-bold text-display-lg lg:text-display-xl text-dark-bg dark:text-light-surface mb-4">
+          Servicios & Precios
+        </h1>
+        <p class="font-body text-body-lg text-dark-muted dark:text-dark-muted">
+          Precios base orientativos. Cada proyecto es único: escríbeme para un presupuesto ajustado a tus necesidades.
+        </p>
+      </header>
+
+      <div class="grid gap-6 lg:gap-8 grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 max-w-6xl mx-auto">
+        {[
+          {
+            titulo: 'Flyer / Cartel',
+            descripcion: 'Diseño para concierto, gira o festival. Incluye adaptaciones para redes (Story, Post, Header).',
+            incluye: ['1 concepto + 2 revisiones', 'Archivos: PDF (impresión) + JPG/PNG (web)', 'Adaptaciones: Story 9:16, Post 1:1, Header 3:1', 'Tipografía licenciada incluida', 'Entrega en 3-5 días laborables'],
+            precio: 'Desde 80€',
+            destacado: false,
+          },
+          {
+            titulo: 'Spotify Canvas',
+            descripcion: 'Animación en bucle de 8 segundos para tus tracks. Formato 9:16, < 8MB, optimizado para Spotify for Artists.',
+            incluye: ['1 concepto + 1 revisión', 'Archivo: MP4 (9:16, 8s loop, < 8MB)', 'Optimizado para compresión de Spotify', 'Versión alternativa si tienes single/EP', 'Entrega en 2-3 días laborables'],
+            precio: 'Desde 60€',
+            destacado: false,
+          },
+          {
+            titulo: 'Logo / Identidad Visual',
+            descripcion: 'Logotipo principal + variaciones + tipografía + paleta + guía de estilo básica.',
+            incluye: ['3 conceptos iniciales + 3 revisiones', 'Logo principal + versiones (horizontal, vertical, isotipo)', 'Tipografía principal + secundaria (licenciadas)', 'Paleta de colores (primaria, secundaria, neutros)', 'Guía de estilo PDF (uso, espaciado, no hacer)', 'Archivos: AI, SVG, PNG, PDF', 'Entrega en 7-10 días laborables'],
+            precio: 'Desde 250€',
+            destacado: true,
+          },
+          {
+            titulo: 'Merch / Remeras',
+            descripcion: 'Diseños listos para producción (serigrafía, DTG, bordado, sublimación).',
+            incluye: ['1 diseño principal + 1 revisión', 'Archivos separados por tintas (serigrafía)', 'Alta resolución 300dpi + vectoriales', 'Mockups realistas para previsualizar', 'Especificaciones de producción incluidas', 'Entrega en 3-5 días laborables'],
+            precio: 'Desde 100€',
+            destacado: false,
+          },
+          {
+            titulo: 'Presskit (EPK)',
+            descripcion: 'Presskit digital profesional: bio, fotos hi-res, logos, links, fechas, audio/video.',
+            incluye: ['Web one-page responsiva (Astro + GitHub Pages)', 'Bio redactada/optimizada', 'Galería fotos hi-res + logos', 'Player de audio embebido (Spotify/Bandcamp)', 'Calendario de fechas editable', 'Formulario de contacto para bookers/prensa', 'Dominio personalizable', 'Entrega en 5-7 días laborables'],
+            precio: 'Desde 180€',
+            destacado: false,
+          },
+          {
+            titulo: 'Landing Web',
+            descripcion: 'Web tipo landing para mostrar merch, anunciar fechas, capturar emails. Rápida, accesible, sin CMS.',
+            incluye: ['Diseño custom (no template)', 'Astro + Tailwind + GitHub Pages (gratis)', 'Secciones: Hero, Merch, Fechas, Newsletter, Contacto', 'Integración Mailchimp/ConvertKit/Buttondown', 'SEO técnico + Open Graph + JSON-LD', 'Analytics opcional (Plausible/Umami)', 'Totalmente editable vía Markdown', 'Entrega en 7-10 días laborables'],
+            precio: 'Desde 350€',
+            destacado: false,
+          },
+        ].map((service, i) => (
+          <article
+            class={`relative p-6 lg:p-8 rounded-2xl border transition-all duration-normal animate-slide-up ${service.destacado
+              ? 'border-brand-500 bg-brand-50 dark:bg-brand-900/20 shadow-lg shadow-brand-500/10'
+              : 'border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface hover:border-brand-500/30 dark:hover:border-brand-500/30'
+            }`}
+            style={`animation-delay: ${(i + 1) * 100}ms`}
+          >
+            {service.destacado && (
+              <span class="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-brand-500 text-light-surface font-body text-caption font-medium">
+                Más solicitado
+              </span>
+            )}
+            <h3 class="font-display font-semibold text-display-sm text-dark-bg dark:text-light-surface mb-3">
+              {service.titulo}
+            </h3>
+            <p class="font-body text-body text-dark-muted dark:text-dark-muted mb-6">
+              {service.descripcion}
+            </p>
+            <ul class="space-y-3 mb-6" role="list">
+              {service.incluye.map((item) => (
+                <li class="flex items-start gap-3 font-body text-body-sm text-dark-muted dark:text-dark-muted" role="listitem">
+                  <svg class="w-5 h-5 shrink-0 text-brand-500 dark:text-brand-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <div class="pt-6 border-t border-light-border dark:border-dark-border">
+              <p class="font-display font-bold text-display-md text-brand-600 dark:text-brand-400 mb-4">
+                {service.precio}
+              </p>
+              <a
+                href="/portfolio-bandas/contacto"
+                class="block w-full text-center px-6 py-3 rounded-xl font-body text-body font-medium transition-all duration-fast {service.destacado
+                  ? 'bg-brand-500 text-light-surface hover:bg-brand-600'
+                  : 'border border-light-border dark:border-dark-border text-dark-bg dark:text-light-surface hover:bg-light-border dark:hover:bg-dark-border hover:border-brand-500 dark:hover:border-brand-500'
+                }"
+              >
+                Pedir presupuesto
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <!-- Nota -->
+      <div class="max-w-3xl mx-auto mt-16 lg:mt-20 text-center animate-fade-in">
+        <p class="font-body text-body text-dark-muted dark:text-dark-muted mb-4">
+          <strong class="text-dark-bg dark:text-light-surface">¿Necesitas algo combinado?</strong> Hago paquetes a medida (ej: identidad visual + 3 flyers + 2 canvas + merch).
+        </p>
+        <p class="font-body text-body text-dark-muted dark:text-dark-muted">
+          Los precios no incluyen IVA (si aplica). Pago: 50% al inicio, 50% a la entrega. Transferencia / Bizum / PayPal.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proceso -->
+  <section class="py-16 lg:py-24 bg-light-border/50 dark:bg-dark-border/50" aria-labelledby="process-title">
+    <div class="container">
+      <header class="max-w-2xl mx-auto text-center mb-12 lg:mb-16 animate-slide-up">
+        <h2 id="process-title" class="font-display font-bold text-display-lg lg:text-display-xl text-dark-bg dark:text-light-surface mb-4">
+          Cómo trabajo
+        </h2>
+        <p class="font-body text-body-lg text-dark-muted dark:text-dark-muted">
+          Proceso claro, sin sorpresas, con entregas en tiempo.
+        </p>
+      </header>
+
+      <div class="grid gap-6 lg:gap-8 grid-cols-1 md:grid-cols-2 lg:grid-cols-4 max-w-5xl mx-auto">
+        {[
+          { paso: '01', titulo: 'Brief & Charla', desc: 'Videollamada 15-30 min. Entiendo tu sonido, referencias, objetivos y deadlines.' },
+          { paso: '02', titulo: 'Propuesta', desc: 'Te envío moodboard + presupuesto + timeline. Aprobamos y firmamos hoja de encargo.' },
+          { paso: '03', titulo: 'Diseño', desc: 'Presento 2-3 conceptos. Elegís uno y hacemos las revisiones incluidas.' },
+          { paso: '04', titulo: 'Entrega', desc: 'Archivos finales organizados + mockups + guía rápida de uso. Soporte 14 días post-entrega.' },
+        ].map((step, i) => (
+          <article class="relative p-6 lg:p-8 rounded-2xl bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border animate-slide-up" style={`animation-delay: ${(i + 1) * 100}ms`}>
+            <span class="font-display font-bold text-display-lg text-brand-500/20 dark:text-brand-500/20 mb-4 block">{step.paso}</span>
+            <h3 class="font-display font-semibold text-display-sm text-dark-bg dark:text-light-surface mb-3">{step.titulo}</h3>
+            <p class="font-body text-body text-dark-muted dark:text-dark-muted">{step.desc}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-16 lg:py-24 relative overflow-hidden" aria-labelledby="cta-title">
+    <div class="absolute inset-0 bg-gradient-to-br from-brand-500 via-brand-600 to-brand-700" aria-hidden="true"></div>
+    <div class="container relative z-10 text-center">
+      <h2 id="cta-title" class="font-display font-bold text-display-lg lg:text-display-xl text-light-surface mb-6 animate-slide-up">
+        ¿Hacemos algo juntos?
+      </h2>
+      <p class="font-body text-body-lg text-light-surface/90 max-w-2xl mx-auto mb-10 animate-slide-up delay-1">
+        Cuéntame tu proyecto y te paso presupuesto sin compromiso en menos de 24h.
+      </p>
+      <a href="/portfolio-bandas/contacto" class="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-light-surface text-brand-900 font-body text-body font-medium hover:bg-light-surface/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-surface focus-visible:ring-offset-2 focus-visible:ring-offset-brand-600 transition-all duration-normal shadow-lg animate-slide-up delay-2">
+        Empezar proyecto
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+      </a>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,127 @@
+---
+// sobre-mi.astro - Página sobre mí
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="Sobre mí · TU NOMBRE/MARCA" description="Diseñador gráfico especializado en identidad visual para bandas y artistas musicales. Mi historia, enfoque y clientes.">
+  <section class="pt-24 lg:pt-32 pb-12 lg:pb-16" aria-labelledby="about-title">
+    <div class="container">
+      <div class="grid gap-10 lg:gap-16 lg:grid-cols-2 items-start">
+        <!-- Imagen -->
+        <div class="relative animate-slide-up">
+          <div class="aspect-[3/4] overflow-hidden rounded-2xl lg:rounded-3xl bg-light-border dark:bg-dark-border">
+            <!-- REEMPLAZA ESTA IMAGEN POR TU FOTO REAL -->
+            <img
+              src="/about-photo.jpg"
+              alt="Tu nombre - Diseñador gráfico"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <!-- Badge experiencia -->
+          <div class="absolute -bottom-6 -left-6 lg:-bottom-8 lg:-left-8 w-32 h-32 lg:w-40 lg:h-40 rounded-2xl bg-brand-500 flex flex-col items-center justify-center text-center p-4 shadow-xl shadow-brand-500/25 animate-slide-up delay-1">
+            <span class="font-display font-bold text-display-lg text-light-surface">5+</span>
+            <span class="font-body text-body-sm text-light-surface/90">años diseñando para bandas</span>
+          </div>
+        </div>
+
+        <!-- Texto -->
+        <div class="animate-slide-up delay-2">
+          <h1 id="about-title" class="font-display font-bold text-display-lg lg:text-display-xl text-dark-bg dark:text-light-surface mb-6">
+            Hola, soy <span class="text-brand-500 dark:text-brand-400">TU NOMBRE</span>
+          </h1>
+          <p class="font-body text-body-lg text-dark-muted dark:text-dark-muted mb-6">
+            Diseñador gráfico especializado en <strong class="text-dark-bg dark:text-light-surface">identidad visual para bandas y artistas musicales</strong>.
+            Ayudo a que vuestra música se vea tan bien como suena.
+          </p>
+          <p class="font-body text-body text-dark-muted dark:text-dark-muted mb-6">
+            Desde 2019 he trabajado con <strong>50+ artistas</strong> de géneros que van del indie y rock al trap, electrónica y folk.
+            Entiendo la industria: sé lo que necesita un booker en un presskit, cómo debe verse un canvas en el móvil,
+            y qué archivos pide la imprenta para que vuestras remeras salgan perfectas.
+          </p>
+          <p class="font-body text-body text-dark-muted dark:text-dark-muted mb-8">
+            Mi enfoque: <strong class="text-dark-bg dark:text-light-surface">escuchar primero, diseñar después</strong>.
+            No uso plantillas. Cada proyecto nace de vuestra música, vuestra historia y vuestros objetivos reales.
+          </p>
+
+          <!-- Skills / Herramientas -->
+          <div class="mb-8">
+            <h2 class="font-display font-semibold text-display-sm text-dark-bg dark:text-light-surface mb-4">
+              Herramientas & Flujo
+            </h2>
+            <div class="flex flex-wrap gap-2" role="list" aria-label="Herramientas que uso">
+              {[
+                'Figma', 'Illustrator', 'Photoshop', 'After Effects',
+                'Astro', 'Tailwind', 'Git/GitHub', 'Blender (básico)'
+              ].map((tool) => (
+                <span class="px-3 py-1.5 rounded-full bg-light-border dark:bg-dark-border text-dark-muted dark:text-dark-muted font-body text-body-sm font-medium" role="listitem">{tool}</span>
+              ))}
+            </div>
+          </div>
+
+          <!-- Clientes / Logos -->
+          <div class="mb-8">
+            <h2 class="font-display font-semibold text-display-sm text-dark-bg dark:text-light-surface mb-4">
+              He trabajado con
+            </h2>
+            <div class="flex flex-wrap items-center gap-6 opacity-60" role="list" aria-label="Bandas y clientes">
+              {[
+                'Banda Ejemplo 1', 'Banda Ejemplo 2', 'Banda Ejemplo 3',
+                'Sala X', 'Festival Y', 'Sello Z'
+              ].map((cliente) => (
+                <span class="font-display font-medium text-body text-dark-muted dark:text-dark-muted" role="listitem">{cliente}</span>
+              ))}
+            </div>
+            <p class="font-body text-body-sm text-dark-muted dark:text-dark-muted mt-3">
+              Nombres reales bajo NDA. Pregúntame en privado si quieres referencias.
+            </p>
+          </div>
+
+          <!-- CTA -->
+          <a href="/portfolio-bandas/contacto" class="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-brand-500 text-light-surface font-body text-body font-medium hover:bg-brand-600 transition-all duration-normal shadow-lg shadow-brand-500/25">
+            Escribirme
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Valores / Filosofía -->
+  <section class="py-16 lg:py-24 bg-light-border/50 dark:bg-dark-border/50" aria-labelledby="values-title">
+    <div class="container">
+      <header class="max-w-2xl mx-auto text-center mb-12 lg:mb-16 animate-slide-up">
+        <h2 id="values-title" class="font-display font-bold text-display-lg lg:text-display-xl text-dark-bg dark:text-light-surface mb-4">
+          Cómo entiendo el diseño para música
+        </h2>
+        <p class="font-body text-body-lg text-dark-muted dark:text-dark-muted">
+          No es hacer cosas bonitas. Es resolver problemas de comunicación visual.
+        </p>
+      </header>
+
+      <div class="grid gap-6 lg:gap-8 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 max-w-5xl mx-auto">
+        {[
+          { icon: 'music', titulo: 'La música manda', desc: 'El diseño sirve a la canción, no al revés. Estudio vuestro sonido antes de abrir Figma.' },
+          { icon: 'target', titulo: 'Objetivo > Estética', desc: '¿Queréis vender entradas? ¿Merch? ¿Que os firme un sello? El diseño persigue ese KPI.' },
+          { icon: 'zap', titulo: 'Entregas reales', desc: 'Archivos listos para imprenta, specs para Spotify, código que deploya. Cero "te lo mando por WeTransfer y suerte".' },
+          { icon: 'users', titulo: 'Vosotros decidís', desc: 'Presentando opciones claras, no imponiendo. Las revisiones existen para afinar, no para cambiar de opinión.' },
+          { icon: 'shield', titulo: 'Tipografía licenciada', desc: 'Uso fuentes con licencia comercial válida. Nada de "me la bajé de DaFont".' },
+          { icon: 'infinity', titulo: 'Sistema, no piezas sueltas', desc: 'Flyer, canvas, merch, web: todo habla el mismo idioma visual. Coherencia = reconocimiento.' },
+        ].map((value, i) => (
+          <article class="p-6 lg:p-8 rounded-2xl bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border animate-slide-up" style={`animation-delay: ${(i + 1) * 100}ms`}>
+            <div class="w-12 h-12 rounded-xl bg-brand-500/10 flex items-center justify-center mb-5 text-brand-500 dark:text-brand-400">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                {value.icon === 'music' && <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10V6l12-3v13" />}
+                {value.icon === 'target' && <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />}
+                {value.icon === 'zap' && <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />}
+                {value.icon === 'users' && <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />}
+                {value.icon === 'shield' && <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />}
+                {value.icon === 'infinity' && <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />}
+              </svg>
+            </div>
+            <h3 class="font-display font-semibold text-display-sm text-dark-bg dark:text-light-surface mb-3">{value.titulo}</h3>
+            <p class="font-body text-body text-dark-muted dark:text-dark-muted">{value.desc}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
